@@ -3,7 +3,7 @@
  * Build the GitFilmes catalog from IMDb's official non-commercial TSV datasets.
  * Usage: node scripts/build-catalog.mjs
  * Output stays local; never commit or publish catalogo.local.json.
- * Requires Node.js 20+. Downloads the two daily IMDb files and writes catalogo.json.
+ * Requires Node.js 20+. Downloads three daily IMDb files and writes a private local JSON file.
  * IMDb dataset terms: personal/non-commercial use only; see https://www.imdb.com/interfaces/
  */
 import { createReadStream, createWriteStream, existsSync, mkdirSync } from "node:fs";
