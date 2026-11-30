@@ -1,32 +1,48 @@
-# GitFilmes
+# GitFilmes — catálogo e atualização local
 
-Catálogo pessoal de filmes organizado por categorias, com avaliação IMDb e consulta de disponibilidade de streaming no Brasil.
+Aplicação: https://luandev93.github.io/GitFilmes/
+Repositório: https://github.com/luandev93/GitFilmes
 
-## Aplicação publicada
+## Catálogo e atualização sem TinyFish
 
-- GitHub Pages: https://luandev93.github.io/GitFilmes/
-- Repositório: https://github.com/luandev93/GitFilmes
-- Deploy: GitHub Pages a partir de `main` / raiz do repositório.
+O projeto oferece um gerador local que cruza os datasets oficiais do IMDb:
+- https://datasets.imdbws.com/
+- Documentação: https://www.imdb.com/interfaces/
+- Termos de uso: https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX
 
-## Funcionalidades
+Requer Node.js 20 ou superior. Na raiz do repositório, execute manualmente:
 
-- Listas de Pendentes, Já assisti, Dúvidas e Não.
-- A alteração do checkbox transfere imediatamente o cartão para a lista correspondente.
-- Classificação exclusiva por filme (um status por título), inclusive quando o filme pertence a vários gêneros.
-- Pesquisa, filtro de gênero, ordenação por nota IMDb, ano e título.
-- Links convencionais para IMDb, pesquisa de pôsteres e JustWatch Brasil.
-- Persistência local via `localStorage`.
-- Exportação e importação de backup JSON.
-- Tema claro/escuro e layout responsivo.
+```bash
+node scripts/build-catalog.mjs
+```
+
+O script baixa `title.basics.tsv.gz` e `title.ratings.tsv.gz`, cruza os dados pelo identificador IMDb e seleciona longas não adultos com pelo menos 1.000 votos. Gera `catalogo.local.json`, com até 100 títulos por categoria, ordenados por nota e quantidade de votos. Categorias: Ação, Animação, Crime / Policial, Documentário, Drama, Ficção científica, Guerra, Suspense / Thriller e Terror. Um filme pode aparecer em mais de uma categoria.
+
+### Importante: uso pessoal e não redistribuição
+
+Os datasets IMDb são limitados a uso pessoal e não comercial. Os termos do IMDb proíbem alterar, republicar, revender ou reaproveitar os dados para criar uma base de informações de filmes online/offline, exceto para uso individual pessoal. Portanto:
+- **NÃO** faça commit de `catalogo.local.json`.
+- **NÃO** publique o arquivo no GitHub Pages, em releases, CDN ou outro serviço.
+- O arquivo é gerado e mantido localmente para uso individual.
+- No site, clique em **Importar JSON**, selecione `catalogo.local.json` e confirme. O catálogo fica no armazenamento local do navegador.
+- O `.gitignore` exclui o dataset local do controle de versão.
+
+Verifique os termos completos do IMDb antes de qualquer uso além do pessoal.
 
 ## Streaming
 
-O atalho JustWatch abre a pesquisa do título no Brasil. A disponibilidade é dinâmica; confirme no JustWatch se o filme está incluído na assinatura do plano contratado. Aluguel e compra são modalidades diferentes e não devem ser confundidas com assinatura.
+Os datasets IMDb não contêm disponibilidade de streaming no Brasil. O atalho JustWatch abre uma busca pelo título. Confirme se está incluído na assinatura básica; aluguel, compra e opções gratuitas com anúncios são modalidades diferentes. Não declaramos disponibilidade como confirmada sem fonte específica.
 
-## Catálogo
+## Funcionalidades
 
-A versão inicial contém 35 títulos do catálogo original. As nove categorias estão disponíveis no filtro. A meta editorial é completar 100 títulos por categoria (900 posições, com títulos repetidos entre categorias quando aplicável). O conjunto de dados pesquisado ainda está em validação e não foi incorporado como catálogo definitivo; não apresentar contagens parciais como se fossem 900 títulos verificados.
+- Listas Pendentes, Já assisti, Dúvidas e Não.
+- Um estado por filme, mesmo quando aparece em mais de uma categoria.
+- Busca, filtro de gênero e ordenação por nota IMDb, ano e título.
+- Links para IMDb e consulta JustWatch Brasil.
+- Persistência local via `localStorage`.
+- Importação de catálogo JSON e exportação de backup.
+- Tema claro/escuro e layout responsivo.
 
-## Dados locais
+## Publicação
 
-As marcações ficam no navegador/dispositivo. Use **Exportar backup** antes de trocar de dispositivo ou limpar os dados do navegador; em seguida use **Importar JSON** para restaurar.
+GitHub Pages permanece configurado a partir de `main` / raiz. Não há CI, GitHub Actions, workflows, runners ou deploy automático adicional. O Pages serve o branch `main` conforme a configuração existente.
