@@ -1,0 +1,3 @@
+# Local IMDb dataset files — personal use only; never publish
+.imdb-data/
+catalogo.local.json
