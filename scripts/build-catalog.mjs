@@ -2,6 +2,7 @@
 /**
  * Build the GitFilmes catalog from IMDb's official non-commercial TSV datasets.
  * Usage: node scripts/build-catalog.mjs
+ * Output stays local; never commit or publish catalogo.local.json.
  * Requires Node.js 20+. Downloads the two daily IMDb files and writes catalogo.json.
  * IMDb dataset terms: personal/non-commercial use only; see https://www.imdb.com/interfaces/
  */
@@ -12,7 +13,7 @@ import { pipeline } from "node:stream/promises";
 
 const BASE = "https://datasets.imdbws.com";
 const DATA = new URL("../.imdb-data/", import.meta.url);
-const OUT = new URL("../catalogo.json", import.meta.url);
+const OUT = new URL("../catalogo.local.json", import.meta.url);
 const categories = {
   "Ação": "Action",
   "Animação": "Animation",
@@ -97,7 +98,7 @@ const result = {
   movies: [...unique.values()]
 };
 await import("node:fs/promises").then(fs => fs.writeFile(OUT, JSON.stringify(result)));
-console.log("Arquivo gerado:", OUT.pathname);
+console.log("Arquivo local gerado (NÃO publicar no GitHub):", OUT.pathname);
 console.log("Posições por categoria:", result.categoryCounts);
 if (Object.values(result.categoryCounts).some(n => n < 100)) {
   console.warn("ATENÇÃO: pelo menos uma categoria ainda não atingiu 100 títulos com >= 1.000 votos.");
