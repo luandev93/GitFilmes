@@ -15,7 +15,7 @@ Requer Node.js 20 ou superior. Na raiz do repositório:
 node scripts/build-catalog.mjs
 ```
 
-O script baixa `title.basics.tsv.gz` e `title.ratings.tsv.gz`, cruza os arquivos pelo identificador estável IMDb (`tconst`), seleciona longas-metragens não adultos com pelo menos 1.000 votos e gera `catalogo.json`. Cada categoria recebe os 100 títulos mais bem avaliados disponíveis no snapshot, ordenados por nota e número de votos. Um mesmo filme pode aparecer em mais de uma categoria.
+O script baixa `title.basics.tsv.gz`, `title.ratings.tsv.gz` e `title.akas.tsv.gz`, cruza os arquivos pelo identificador estável IMDb (`tconst`), prioriza títulos localizados no Brasil, seleciona longas-metragens não adultos com pelo menos 1.000 votos e gera `catalogo.local.json` para uso privado. Cada categoria recebe os 100 títulos mais bem avaliados disponíveis no snapshot, ordenados por nota e número de votos. Um mesmo filme pode aparecer em mais de uma categoria.
 
 Categorias: Ação, Animação, Crime / Policial, Documentário, Drama, Ficção científica, Guerra, Suspense / Thriller e Terror.
 
@@ -28,7 +28,7 @@ Categorias: Ação, Animação, Crime / Policial, Documentário, Drama, Ficção
 3. Revise `catalogo.json` e faça commit de `catalogo.json` junto com as alterações necessárias.
 4. O GitHub Pages está configurado para servir a raiz de `main`.
 
-O script não cria commits, não publica sozinho e não altera o repositório remoto.
+O script não cria commits, não publica sozinho e não altera o repositório remoto. O arquivo `catalogo.local.json` é pessoal e está excluído pelo `.gitignore`; não o publique.
 
 ## Licença e uso
 
