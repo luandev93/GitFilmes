@@ -25,7 +25,7 @@ const categories = {
   "Suspense / Thriller": "Thriller",
   "Terror": "Horror"
 };
-const files = ["title.basics.tsv.gz", "title.ratings.tsv.gz"];
+const files = ["title.basics.tsv.gz", "title.ratings.tsv.gz", "title.akas.tsv.gz"];
 mkdirSync(DATA, { recursive: true });
 
 async function download(name) {
@@ -46,12 +46,21 @@ async function* rows(path) {
     if (line) yield line.split("\t");
   }
 }
-const [basicsPath, ratingsPath] = await Promise.all(files.map(download));
+const [basicsPath, ratingsPath, akasPath] = await Promise.all(files.map(download));
 
 console.log("Indexando notas e votos IMDb...");
 const ratings = new Map();
 for await (const [id, rating, votes] of rows(ratingsPath)) {
   if (rating && rating !== "\\N") ratings.set(id, { imdb: Number(rating), imdbVotes: Number(votes) || 0 });
+}
+
+console.log("Indexando títulos localizados no Brasil...");
+const brazilTitles = new Map();
+for await (const [id, , title, region, , types] of rows(akasPath)) {
+  if (region !== "BR" || !title || title === "\\N") continue;
+  const current = brazilTitles.get(id);
+  const preferred = (types || "").includes("imdbDisplay");
+  if (!current || preferred) brazilTitles.set(id, { title, preferred });
 }
 
 const top = Object.fromEntries(Object.keys(categories).map(name => [name, []]));
@@ -66,7 +75,7 @@ for await (const row of rows(basicsPath)) {
     if (!genreSet.has(imdbGenre)) continue;
     const list = top[label];
     list.push({
-      id, title: primaryTitle, originalTitle: originalTitle === "\\N" ? primaryTitle : originalTitle,
+      id, title: brazilTitles.get(id)?.title || primaryTitle, originalTitle: originalTitle === "\\N" ? primaryTitle : originalTitle,
       year: Number(year), imdb: score.imdb, imdbVotes: score.imdbVotes,
       imdbId: id, genres: [label], status: "pending",
       synopsis: "", runtimeMinutes: runtime && runtime !== "\\N" ? Number(runtime) : null
