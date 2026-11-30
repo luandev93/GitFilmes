@@ -27,7 +27,7 @@ Os datasets IMDb são limitados a uso pessoal e não comercial. Os termos do IMD
 - No site, clique em **Importar JSON**, selecione `catalogo.local.json` e confirme. O catálogo fica no armazenamento local do navegador.
 - O `.gitignore` exclui o dataset local do controle de versão.
 
-Verifique os termos completos do IMDb antes de qualquer uso além do pessoal.
+Atribuição exigida pelo IMDb para uso dos datasets: “Information courtesy of IMDb (https://www.imdb.com). Used with permission.” Verifique os termos completos antes de qualquer uso além do pessoal.
 
 ## Streaming
 
