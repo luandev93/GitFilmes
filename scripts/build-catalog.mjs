@@ -99,7 +99,7 @@ for (const [genre, list] of Object.entries(top)) {
 const result = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
-  source: "IMDb Non-Commercial Datasets (title.basics + title.ratings)",
+  source: "IMDb Non-Commercial Datasets (title.basics + title.ratings + title.akas)",
   sourceUrl: "https://datasets.imdbws.com/",
   note: "Notas e votos refletem o snapshot diário do IMDb. Disponibilidade de streaming no Brasil não é fornecida por estes datasets.",
   categoryCounts: Object.fromEntries(Object.entries(top).map(([name, list]) => [name, Math.min(100, list.length)])),
