@@ -16,7 +16,7 @@ Requer Node.js 20 ou superior. Na raiz do repositório, execute manualmente:
 node scripts/build-catalog.mjs
 ```
 
-O script baixa `title.basics.tsv.gz` e `title.ratings.tsv.gz`, cruza os dados pelo identificador IMDb e seleciona longas não adultos com pelo menos 1.000 votos. Gera `catalogo.local.json`, com até 100 títulos por categoria, ordenados por nota e quantidade de votos. Categorias: Ação, Animação, Crime / Policial, Documentário, Drama, Ficção científica, Guerra, Suspense / Thriller e Terror. Um filme pode aparecer em mais de uma categoria.
+O script baixa `title.basics.tsv.gz`, `title.ratings.tsv.gz` e `title.akas.tsv.gz`, cruza os dados pelo identificador IMDb, prioriza o título localizado para o Brasil e seleciona longas não adultos com pelo menos 1.000 votos. Gera `catalogo.local.json`, com até 100 títulos por categoria, ordenados por nota e quantidade de votos. Categorias: Ação, Animação, Crime / Policial, Documentário, Drama, Ficção científica, Guerra, Suspense / Thriller e Terror. Um filme pode aparecer em mais de uma categoria.
 
 ### Importante: uso pessoal e não redistribuição
 
