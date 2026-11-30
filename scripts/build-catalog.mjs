@@ -6,7 +6,7 @@
  * Requires Node.js 20+. Downloads three daily IMDb files and writes a private local JSON file.
  * IMDb dataset terms: personal/non-commercial use only; see https://www.imdb.com/interfaces/
  */
-import { createReadStream, createWriteStream, existsSync, mkdirSync } from "node:fs";
+import { createReadStream, createWriteStream, existsSync, mkdirSync, renameSync, unlinkSync } from "node:fs";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
 import { pipeline } from "node:stream/promises";
@@ -31,11 +31,18 @@ mkdirSync(DATA, { recursive: true });
 async function download(name) {
   const path = new URL(name, DATA);
   if (existsSync(path)) return path;
+  const tempPath = new URL(name + ".part", DATA);
   console.log("Baixando", name);
-  const response = await fetch(`${BASE}/${name}`);
-  if (!response.ok || !response.body) throw new Error(`Download falhou: ${name} HTTP ${response.status}`);
-  await pipeline(response.body, createWriteStream(path));
-  return path;
+  try {
+    const response = await fetch(`${BASE}/${name}`);
+    if (!response.ok || !response.body) throw new Error(`Download falhou: ${name} HTTP ${response.status}`);
+    await pipeline(response.body, createWriteStream(tempPath));
+    renameSync(tempPath, path);
+    return path;
+  } catch (error) {
+    if (existsSync(tempPath)) unlinkSync(tempPath);
+    throw error;
+  }
 }
 async function* rows(path) {
   const input = createReadStream(path).pipe(createGunzip());
